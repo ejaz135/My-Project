@@ -38,6 +38,8 @@ urlpatterns = [
     path('registration/', views.registration),
     path('home/', views.std_data),
     path('', views.std_data),
+    path('students/', views.students, name='students'),
+    path('students/<int:roll_no>/', views.student_detail, name='student_detail'),
     
 
 ]

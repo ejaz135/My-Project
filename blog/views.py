@@ -1,5 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render , redirect
+from django.http import Http404
 
 
 
@@ -64,6 +65,23 @@ RESULTS = [
     make_result("Nadia", [88, 95, 79, 82, 45]),
 ]
 
+
+STUDENT_LIST = [
+    {"name": "Ejaz Hussain", "roll_no": 1, "course": "BSSE", "semester": "6th", "age": 21, "gender": "Male", "city": "Skardu", "university": "KIU", "email": "ejaz@example.com", "hobbies": "Cricket, Drawing, Programming", "bio": "Learning web development.", "photo": "images/IMG_3529.jpg"},
+    {"name": "Muhaddisa", "roll_no": 2, "course": "BSIT", "semester": "6th", "age": 19, "gender": "Female", "city": "Gilgit", "university": "KIU", "email": "muhaddisa@example.com", "hobbies": "Reading, Painting", "bio": "Interested in databases.","photo": "images/muhaddisa.jpg"},
+    {"name": "Sakina", "roll_no": 3, "course": "BSCS", "semester": "6th", "age": 19, "gender": "Female", "city": "Gilgit", "university": "KIU", "email": "sakina@example.com", "hobbies": "Football, Hiking", "bio": "Enjoys Python.","photo": "images/sakina.jpg"},
+    {"name": "Eraj Fatima", "roll_no": 4, "course": "BSSE", "semester": "4th", "age": 20, "gender": "Female", "city": "Gilgit", "university": "KIU", "email": "eraj@example.com", "hobbies": "Writing, Design", "bio": "Likes UI design.","photo": "images/eraj.jpg"},
+    {"name": "Komal", "roll_no": 5, "course": "BSAI", "semester": "4th", "age": 20, "gender": "Female", "city": "Gilgit", "university": "KIU", "email": "komal@example.com", "hobbies": "Gaming, Cricket", "bio": "New to programming.", "photo": "images/komal.jpg"},
+]
+
+def students(request):
+    return render(request, "students.html", {"students": STUDENT_LIST})
+
+def student_detail(request, roll_no):
+    for student in STUDENT_LIST:
+        if student["roll_no"] == roll_no:
+            return render(request, "student_detail.html", {"student": student})
+    raise Http404("Student not found")
 
 def std_data(request):
     std = {

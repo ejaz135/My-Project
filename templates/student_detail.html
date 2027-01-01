@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.name }}</title>
+    <link rel="stylesheet" href="{% static 'students.css' %}">
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="card">
+       {% if student.photo %}
+    <img class="profile-pic" src="{% static student.photo %}" alt="{{ student.name }}">
+{% else %}
+    <div class="profile-pic letter">{{ student.name|first }}</div>
+{% endif %}
+<h2 class="student-name">{{ student.name }}</h2>
+        <table>
+            <tr><th>Roll No</th><td>{{ student.roll_no }}</td></tr>
+            <tr><th>Course</th><td>{{ student.course }}</td></tr>
+            <tr><th>Semester</th><td>{{ student.semester }}</td></tr>
+            <tr><th>Age</th><td>{{ student.age }}</td></tr>
+            <tr><th>Gender</th><td>{{ student.gender }}</td></tr>
+            <tr><th>City</th><td>{{ student.city }}</td></tr>
+            <tr><th>University</th><td>{{ student.university }}</td></tr>
+            <tr><th>Email</th><td>{{ student.email }}</td></tr>
+            <tr><th>Hobbies</th><td>{{ student.hobbies }}</td></tr>
+            <tr><th>Bio</th><td>{{ student.bio }}</td></tr>
+        </table>
+        <p><a href="{% url 'students' %}">Back to Students</a></p>
+    </div>
+</body>
+</html>
