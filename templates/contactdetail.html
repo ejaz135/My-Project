@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Details</title>
+    <link rel="stylesheet" href="{% static 'contactdetail.css' %}">
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <main>
+        <div class="card small">
+            <h2 class="success">Your form has been submitted successfully!</h2>
+            <p><strong>Name:</strong> {{ name }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <p><strong>Message:</strong> {{ message }}</p>
+            <a href="{% url 'contact' %}">Back to Contact</a>
+        </div>
+    </main>
+</body>
+</html>

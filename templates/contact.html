@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <main>
+        <div class="card small">
+            <h2>Send Us a Message</h2>
+            <form action="{% url 'contact' %}" method="post">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="message" rows="4" placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <div class="card small center">
+            <p>If you want to use our services, please register yourself.</p>
+            <a href="/registration/">Go to Registration Page →</a>
+        </div>
+    </main>
+
+    <footer>
+        <h2>Contact Us Through</h2>
+        <p>Ejaz Hussain | Skardu, Gilgit-Baltistan</p>
+        <p>Phone: 0355-4176431</p>
+        <p>Email: ejaz135hussain@gmail.com</p>
+        <p>© 2026 Student Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="{% static 'registration.css' %}">
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="reg-card">
+        <div class="reg-header">
+            <h2>Student Registration</h2>
+            <p>Fill the form to create your account</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if success %}
+                <p class="success full">{{ name }}, aapki registration ho gayi.</p>
+            {% endif %}
+
+            <label class="full">Full Name
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </label>
+            <label class="full">Email
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label class="full">Student ID
+                <input type="text" name="std_id" placeholder="BSSE-12345" required>
+            </label>
+            <label>Class
+                <select name="program" required>
+                    <option value="">Select class</option>
+                    <option>BSSE</option>
+                    <option>BSCS</option>
+                </select>
+            </label>
+            <label>Gender
+                <select name="gender" required>
+                    <option value="">Select gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </label>
+
+            <button type="submit" class="full">Register</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eff6ff;
+    color: #334155;
+    padding: 35px 20px;
+}
+
+.card {
+    max-width: 700px;
+    margin: 0 auto 24px;
+    background: #fff;
+    padding: 28px;
+    border-left: 5px solid #1d4ed8;
+    box-shadow: 0 8px 24px rgba(30, 58, 138, 0.1);
+}
+
+h2 { color: #1e3a8a; margin-bottom: 12px; }
+p { line-height: 1.8; }
+ul { padding-left: 20px; line-height: 2; }
