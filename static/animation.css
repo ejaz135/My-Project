@@ -1,0 +1,26 @@
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.profile-pic,
+.student-name,
+.card tr,
+.card p {
+    animation: slideUp 0.6s ease both;
+}
+
+.student-name { animation-delay: 0.2s; }
+
+.card tr:nth-child(1)  { animation-delay: 0.4s; }
+.card tr:nth-child(2)  { animation-delay: 0.6s; }
+.card tr:nth-child(3)  { animation-delay: 0.8s; }
+.card tr:nth-child(4)  { animation-delay: 1s; }
+.card tr:nth-child(5)  { animation-delay: 1.2s; }
+.card tr:nth-child(6)  { animation-delay: 1.4s; }
+.card tr:nth-child(7)  { animation-delay: 1.6s; }
+.card tr:nth-child(8)  { animation-delay: 1.8s; }
+.card tr:nth-child(9)  { animation-delay: 2s; }
+.card tr:nth-child(10) { animation-delay: 2.2s; }
+
+.card p { animation-delay: 1.4s; }

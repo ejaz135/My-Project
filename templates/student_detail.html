@@ -7,6 +7,7 @@
     <title>{{ student.name }}</title>
     <link rel="stylesheet" href="{% static 'students.css' %}">
     <link rel="stylesheet" href="{% static 'navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'animation.css' %}">
 </head>
 <body>
     {% include 'navbar.html' %}
@@ -18,7 +19,7 @@
 {% endif %}
 <h2 class="student-name">{{ student.name }}</h2>
         <table>
-            <tr><th>Roll No</th><td>{{ student.roll_no }}</td></tr>
+            <tr><th>Reg No</th><td>{{ student.reg_no }}</td></tr>
             <tr><th>Course</th><td>{{ student.course }}</td></tr>
             <tr><th>Semester</th><td>{{ student.semester }}</td></tr>
             <tr><th>Age</th><td>{{ student.age }}</td></tr>

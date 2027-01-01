@@ -12,20 +12,20 @@
     {% include 'navbar.html' %}
     <h2 class="page-title">Students</h2>
 
-<div class="grid">
-    {% for student in students %}
-    <a class="box" href="{% url 'student_detail' student.roll_no %}">
-        {% if student.photo %}
-    <img class="avatar" src="{% static student.photo %}" alt="{{ student.name }}">
-{% else %}
-    <span class="avatar">{{ student.name|first }}</span>
-{% endif %}
-        <h3>{{ student.name }}</h3>
-        <p>Roll No: {{ student.roll_no }}</p>
-        <p>Course: {{ student.course }}</p>
-        <span class="btn">View Details</span>
-    </a>
-    {% endfor %}
-</div>
+    <div class="grid">
+        {% for student in students %}
+        <a class="box" href="{% url 'student_detail' student.reg_no %}">
+            {% if student.photo %}
+                <img class="avatar" src="{% static student.photo %}" alt="{{ student.name }}">
+            {% else %}
+                <span class="avatar">{{ student.name|first }}</span>
+            {% endif %}
+            <h3>{{ student.name }}</h3>
+            <p>Reg No: {{ student.reg_no }}</p>
+            <p>Course: {{ student.course }}</p>
+            <span class="btn">View Details</span>
+        </a>
+        {% endfor %}
+    </div>
 </body>
 </html>
